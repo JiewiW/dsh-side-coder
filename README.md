@@ -5,10 +5,18 @@
 ## 安装
 
 ```sh
-dsh plugin add github:JiewiW/dsh-side-coder#v0.1.1
+dsh plugin add github:JiewiW/dsh-side-coder#v0.1.2
 ```
 
 本仓库为客户端插件（`lib/client.js` + `lib/index.js`），发布包已含构建产物，无需克隆或编译；装好后重启 DSH（插件在下次启动时生效）。
+
+## 打开方式
+
+插件**不**在左侧边栏底部注册任何按钮。进入编辑器的三个入口：
+
+1. **右栏标签页**：对话页右栏标签栏里的「⌨️ 侧栏编程」标签（已存在则点击即切换）。
+2. **文件链接尾巴**：对话消息流中的文件按钮后面会追加「侧栏编程」尾巴，点它即在插件内打开该文件；带行号的链接会定位并高亮。
+3. **自动弹出**：「弹出」开关打开时，AI 改动文件后约 2 秒自动展开右栏并跳对比视图。
 
 ## 功能
 
@@ -47,7 +55,7 @@ dsh plugin add github:JiewiW/dsh-side-coder#v0.1.1
 ## 结构
 
 - `lib/index.js` —— 后台半边：文件读写通道 `/side-coder`、改动记录器（工具事件前后快照、多手牌配对、环形 200 条、记会话归属）。
-- `lib/client.js` —— 界面半边：右栏标签页注册、文件树、编辑器、对比区、自动弹出追踪（2 秒间隔）、Markdown 预览（Vditor）。
+- `lib/client.js` —— 界面半边：右栏标签页注册、文件树、编辑器、对比区、自动弹出追踪（2 秒间隔）、Markdown 预览（Vditor）。不注册左侧边栏底部按钮。
 - `assets/vditor/` —— Vditor 4.0.0 内置预览资产（约 92 文件 / 9.55 MB），经 `/side-coder-vditor` 同源静态路由加载，零外部请求。
 - `cordis.patch.yml` —— 自我登记挂载行。
 - `debug-events.jsonl` —— 运行后自动生成的调试小账本（黑匣子）：改动不显示时看它即可定位卡在哪一环。
