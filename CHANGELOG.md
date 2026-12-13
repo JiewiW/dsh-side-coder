@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.4
+
+- **修复 DSH 0.3.0 下侧栏文件改动列表返回 400**：`serve()` 会调用 `connection.requestRejection(req)` 做逐请求鉴权，而该方法在 0.3.0 已被移除（官方迁移到 `webServer.register({ auth })` 路由级准入，见 `docs/upgrade-guide/v0.2.2-rc.2/connection-page-peer`）。调用不存在的方法抛出 `TypeError`，被 `dsh-host-webserver` 的 dispatch catch 统一回写成 400 空 body，于是每次页面加载 `/side-coder/listFileChanges` 都失败。改为按能力探测调用：方法存在时保持 0.2.x 的逐请求校验，不存在时交给路由默认的 `auth: "required"` 准入。
+- **验证**：0.2.2-rc.5 上行为不变；0.3.0-rc.1 隔离实例中 `/side-coder/listFileChanges` 由 400 变为 200。
+
 ## v0.1.3
 
 - **修复文件标签白底白字（激活标签文字与背景同色）**：`.dsh-cc-tab[data-active="true"]` 原来用 `color: var(--dsw-alias-brand-primary-invert)` + `background: var(--dsw-alias-brand-primary)`。这两个 token 在宿主的同一主题模式下**取值完全相同**（浅色均为近黑 `rgb(15,17,21)`、深色均为近白 `rgb(249,250,251)`），所以激活标签在任何主题下都是同色不可见。改为宿主配套的成对 token：`background: button-primary-fill` + `color: label-primary-foreground`（浅色黑底白字 / 深色白底黑字）。
